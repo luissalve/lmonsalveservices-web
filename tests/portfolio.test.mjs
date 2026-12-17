@@ -67,8 +67,14 @@ for (const [lang, route] of Object.entries(locales)) {
     assert.deepEqual(links.sort(), [gallery, gallery + 'halden-peaks/', gallery + 'pelagic/']);
     const previews = nodes.filter((node) => node.tag === 'img');
     assert.equal(previews.length, 2);
+    assert.notEqual(previews[0].src, previews[1].src);
     for (const image of previews) {
-      assert.match(image.src, /^\/assets\//);
+      assert.ok(image.src.startsWith('data:image/webp;base64,'), 'Expected a self-contained preview');
+      const data = Buffer.from(image.src.split(',')[1], 'base64');
+      assert.equal(data.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+      assert.equal(data.readUInt32LE(4) + 8, data.length);
+      assert.ok(data.length > 1000 && data.length < 40000, 'Keep each preview under 40 KB');
       assert.equal(image.loading, 'lazy');
       assert.ok(image.width && image.height);
     }
