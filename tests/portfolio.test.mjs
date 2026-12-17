@@ -5,7 +5,7 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const origin = 'https://lmonsalveservices.com';
 const locales = { en: '/', es: '/es/' };
-const anchors = ['work', 'contact', 'about', 'capabilities', 'it-services'];
+const anchors = ['work', 'examples', 'contact', 'about', 'capabilities', 'it-services'];
 const projects = ['voice-rag-agent', 'multi-agent-mcp', 'ai-engineering-cookbook'];
 
 // Inspect actual opening tags regardless of attribute order or quoted whitespace.
@@ -54,6 +54,23 @@ for (const [lang, route] of Object.entries(locales)) {
     assert.ok(agency.every((href) => href + '/' === 'https://novaiflow.com' + route));
     for (const project of projects) {
       assert.ok(hrefs.includes('https://github.com/luissalve/' + project), 'Missing project ' + project);
+    }
+  });
+
+  test(lang + ': motion examples link to the live studies with local previews', () => {
+    const gallery = 'https://luissalve.github.io/motion-studies/';
+    const html = read(route.slice(1) + 'index.html');
+    const section = html.match(/<section\b[^>]*id="examples"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section, 'Missing the motion examples');
+    const nodes = tags(section);
+    const links = nodes.filter((node) => node.tag === 'a').map((node) => node.href);
+    assert.deepEqual(links.sort(), [gallery, gallery + 'halden-peaks/', gallery + 'pelagic/']);
+    const previews = nodes.filter((node) => node.tag === 'img');
+    assert.equal(previews.length, 2);
+    for (const image of previews) {
+      assert.match(image.src, /^\/assets\//);
+      assert.equal(image.loading, 'lazy');
+      assert.ok(image.width && image.height);
     }
   });
 
