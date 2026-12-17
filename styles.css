@@ -317,6 +317,46 @@ p {
 .block {
   padding-block: clamp(74px, 8vw, 152px);
 }
+.examples {
+  border-bottom: 1px solid var(--line);
+}
+.examples header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: clamp(24px, 3vw, 48px);
+}
+.examples header h2 {
+  max-width: none;
+  margin: 0;
+}
+.studies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 36px clamp(24px, 3vw, 48px);
+}
+.study {
+  display: block;
+}
+.study img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.study h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+}
+.study .icon {
+  color: var(--accent);
+  font-size: 1.25rem;
+}
 .columns {
   display: grid;
   grid-template-columns: 40% 52%;
@@ -630,10 +670,12 @@ footer span {
   .picker button {
     transition: color 0.18s ease;
   }
-  .link .icon {
+  .link .icon,
+  .study .icon {
     transition: transform 0.24s ease-out;
   }
-  .link:hover .icon {
+  .link:hover .icon,
+  .study:is(:hover, :focus-visible) .icon {
     transform: translate(2px, -2px);
   }
   .actions .link:hover .icon {
