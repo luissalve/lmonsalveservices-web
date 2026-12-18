@@ -10,7 +10,10 @@ The `#it-services` section prepares an email with a selected service. Custom AI 
 No build or installation is required. Serve the repository as the site root over HTTP, for example with
 `python -m http.server 8080 --bind 127.0.0.1`. Opening the file directly will not load the modules.
 
-- Run `node --test tests/portfolio.test.mjs` and `node --check main.js`.
+- Run `node --test tests/portfolio.test.mjs tests/evidence.test.mjs` and `node --check main.js`.
+- Open `#proof` in both languages. Check all five studies, the disclosure controls and the three fictional
+  work order options with the keyboard. Both dimension formats should show the same sketch with distinct
+  explanations. A description with no measurements should keep the instructions without drawing a frame.
 - Visit both languages at phone and desktop sizes. Check keyboard navigation and Escape in the menu, both themes, three public projects and three IT services.
 - Check each animation's pause control and reduced motion. Turn off JavaScript and verify that static artwork, all entries and email links remain available.
 
@@ -19,3 +22,10 @@ Each renderer is loaded as it approaches the viewport. The static WebP illustrat
 Font licenses are included in `assets/fonts/`. The voice visualization uses a synthetic signal and does not request microphone access.
 
 GitHub Pages publishes the root of `main`. Keep the existing `CNAME` and `.nojekyll` files intact.
+
+## Case study scope
+
+Each measurement belongs to one comparison, audit or controlled check. Keep the population, event and
+review step explicit when updating both locales. Matching a customer record to a company is separate
+from applying payments to invoices. Keep examples fictional and source material private, including in
+test files, page metadata, screenshots and repository history. Round public percentages and group volumes.

@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Luis Monsalve · Ingeniero de IA aplicada en Miami</title>
+    <title>Luis Monsalve · IA aplicada y software empresarial en Miami</title>
     <meta
       name="description"
-      content="Explora los proyectos de Luis Monsalve en IA de voz, agentes y MCP, y sus servicios de TI para empresas en Miami. Atención en español e inglés."
+      content="Diseño y opero plataformas empresariales con IA. Cinco casos de manufactura, logística, finanzas y voz con resultados medidos y ejemplos interactivos."
     />
     <meta name="theme-color" content="#0c0d10" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Luis Monsalve · Ingeniero de IA aplicada en Miami" />
+    <meta property="og:title" content="Luis Monsalve · IA aplicada y software empresarial en Miami" />
     <meta property="og:site_name" content="L Monsalve Services" />
     <meta
       property="og:description"
-      content="Explora los proyectos de Luis Monsalve en IA de voz, agentes y MCP, y sus servicios de TI para empresas en Miami. Atención en español e inglés."
+      content="Diseño y opero plataformas empresariales con IA. Cinco casos de manufactura, logística, finanzas y voz con resultados medidos y ejemplos interactivos."
     />
     <meta property="og:url" content="https://lmonsalveservices.com/es/" />
     <meta property="og:image" content="https://lmonsalveservices.com/assets/portfolio.png" />
@@ -76,8 +76,8 @@
           ><span aria-hidden="true">LM</span><b>L Monsalve Services</b></a
         >
         <nav id="menu" aria-label="Navegación principal">
+          <a href="#proof">Casos</a>
           <a href="#work">Proyectos</a>
-          <a href="#capabilities">Experiencia</a>
           <a href="#it-services">Servicios TI</a>
           <a href="#about">Sobre mí</a>
           <a href="#contact">Contacto</a>
@@ -99,12 +99,12 @@
           <div class="intro">
             <h1 id="hero-title">Luis<br />Monsalve<span>.</span></h1>
             <p>
-              Soy ingeniero de IA aplicada en Miami. Desarrollo agentes de voz y los conecto con los sistemas
-              que usa tu equipo.
+              Soy ingeniero de IA aplicada en Miami. Trabajo con los equipos que llevan la operación.
+              Diseño, desarrollo y mantengo en producción plataformas empresariales con IA para manufactura, logística y finanzas.
             </p>
             <div class="actions">
-              <a class="link" href="#work"
-                >Ver mis proyectos <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a
+              <a class="link" href="#proof"
+                >Ver los casos <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a
               ><a href="https://www.linkedin.com/in/luissalve/" rel="noopener"
                 >LinkedIn <svg class="icon" aria-hidden="true"><use href="#out" /></svg
               ></a>
@@ -119,6 +119,101 @@
               </button>
             </figcaption>
           </figure>
+        </section>
+        <section class="field-notes" id="proof" aria-labelledby="proof-title">
+          <header>
+            <h2 id="proof-title">Casos de estudio</h2>
+            <p>Cinco decisiones de ingeniería y cómo comprobé sus resultados. Las cifras están agrupadas y los porcentajes, redondeados para proteger la identidad de los clientes.</p>
+          </header>
+          <article id="manufacturing">
+            <div>
+              <h3>Un dibujo para cada partida de la orden</h3>
+              <p class="stack">Manufactura</p>
+            </div>
+            <div>
+              <p>Dos maneras de escribir las mismas medidas daban resultados distintos en el taller. Adapté el lector a cinco variantes de escritura. Al comparar el mismo conjunto de más de mil descripciones de producción, la proporción que generaba un dibujo pasó <strong>del 73 % al 94 %</strong>.</p>
+              <details open>
+                <summary>Cómo se genera el dibujo</summary>
+                <p>La pantalla mostraba la cabecera de la orden, pero las instrucciones solían estar en cada partida. Hice visibles las partidas, conservé el texto original junto al dibujo y ajusté la lectura de las medidas. El porcentaje indica cuántas descripciones generaron un dibujo. El operario sigue comprobando las dimensiones.</p>
+                <fieldset class="sample">
+                  <legend>Orden ficticia · Elige una descripción</legend>
+                  <div class="specs">
+                    <label><input type="radio" name="notation" value="legacy" checked />Con barra <bdi>3/0 7/0</bdi></label>
+                    <label><input type="radio" name="notation" value="readable" />Con apóstrofo <bdi>3'0 7'0</bdi></label>
+                    <label><input type="radio" name="notation" value="missing" />Sin medidas</label>
+                  </div>
+                  <div role="status">
+                    <div class="drawing">
+                      <svg viewBox="0 0 172 160" aria-hidden="true">
+                        <g fill="none" stroke="currentColor">
+                          <path d="M44 141V20h53v121M49 141V25h43v116M36 141h69" stroke-width="2"/>
+                          <path d="M49 25 92 83 49 141" stroke-dasharray="3 4"/>
+                          <path d="M44 15V5m53 10V5M44 10h53m7 10h16m-16 121h16m-8 0V20"/>
+                          <path d="m41 13 6-6m47 6 6-6m9 16 6-6m-6 127 6-6"/>
+                        </g>
+                        <g fill="currentColor" font-size="12"><text x="63" y="13" stroke="var(--paper)" stroke-width="5" paint-order="stroke">3′</text><text x="119" y="85">7′</text></g>
+                      </svg>
+                      <span class="original">El lector original reconoce la barra. El marco mide 3 pies de ancho por 7 de alto.</span>
+                      <span class="normalized">El lector actualizado reconoce el apóstrofo. El mismo marco de 3 por 7 pies ya tiene dibujo.</span>
+                    </div>
+                    <div class="no-drawing">Solo texto. Sin medidas, el lector deja el dibujo pendiente y conserva las instrucciones.</div>
+                  </div>
+                </fieldset>
+              </details>
+            </div>
+          </article>
+          <article id="migration">
+            <div>
+              <h3>¿A qué empresa pertenece este historial?</h3>
+              <p class="stack">Sistemas financieros</p>
+            </div>
+            <div>
+              <p>La migración abarcó decenas de miles de facturas y pagos. En la primera pasada, el sistema vinculó cerca del <strong>90 % de las fichas históricas de clientes</strong> con sus empresas. Tras la revisión humana, la cobertura superó el <strong>99 %</strong>.</p>
+              <details>
+                <summary>Qué conté como vinculación</summary>
+                <p>Primero comparé nombres y alias. Para los casos restantes utilicé búsqueda por similitud. Revisamos las excepciones, añadimos alias y dimos de alta las empresas que faltaban. En ambas mediciones usé la misma lista de fichas como base. La conciliación de pagos con facturas fue un proceso aparte.</p>
+              </details>
+            </div>
+          </article>
+          <article id="freight">
+            <div>
+              <h3>Verificar un envío después de importarlo</h3>
+              <p class="stack">Logística</p>
+            </div>
+            <div>
+              <p>Un envío puede conservar su referencia y acabar con el destinatario equivocado. Tras una importación en producción, cotejé <strong>cientos de expedientes de carga</strong> con el origen. Todos coincidieron en los campos y relaciones que comprobé.</p>
+              <details>
+                <summary>Qué datos comprobé</summary>
+                <p>Volví a leer los datos guardados y comparé los campos del envío, las referencias y el papel de cada parte involucrada. Vincular esas partes con el directorio comercial requería otra comprobación. Dejé las coincidencias dudosas pendientes de revisión.</p>
+              </details>
+            </div>
+          </article>
+          <article id="documents">
+            <div>
+              <h3>Leer una foto sin perder una línea</h3>
+              <p class="stack">IA documental</p>
+            </div>
+            <div>
+              <p>La opción más rápida omitía texto legible. Comparé cinco configuraciones en <strong>27 lecturas de prueba</strong> de las mismas tres fotos y elegí una que conservaba los detalles que necesitaba el operador.</p>
+              <details>
+                <summary>Cómo medí el tiempo de respuesta</summary>
+                <p>En tres lecturas nuevas en producción, la mediana fue de <strong>5,6 segundos</strong> desde que seleccioné la foto hasta que el formulario permitió confirmar. Incluye la carga, la extracción y la actualización de la pantalla. Quedan fuera la captura, el inicio de sesión y la revisión humana. La muestra solo describe esas tres pruebas.</p>
+              </details>
+            </div>
+          </article>
+          <article id="voice">
+            <div>
+              <h3>¿Se completó la transferencia?</h3>
+              <p class="stack">Agentes de voz</p>
+            </div>
+            <div>
+              <p>Un agente puede anunciar una transferencia antes de que la central la ejecute. Al revisar <strong>más de mil llamadas con transcripción</strong>, encontré una acción interrumpida en cerca de una de cada cien llamadas.</p>
+              <details>
+                <summary>Cómo comprobé la ejecución</summary>
+                <p>Contrasté la conversación con el resultado de cada herramienta. La revisión abarcó varias acciones, entre ellas las transferencias. Protegí ese paso frente a interrupciones y añadí una prueba de regresión para esa configuración. La cifra incluye todas las herramientas y no mide la tasa de éxito de las transferencias.</p>
+              </details>
+            </div>
+          </article>
         </section>
         <section class="work" id="work" aria-labelledby="work-title">
           <h2 id="work-title" class="visually-hidden">Proyectos públicos</h2>
@@ -174,6 +269,48 @@
                 >Ver en GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
               ></a>
             </article>
+          </div>
+        </section>
+      </div>
+      <div>
+        <section class="wrap block columns" id="capabilities" aria-labelledby="cap-title">
+          <h2 id="cap-title">Sistemas que he creado</h2>
+          <div class="cases">
+            <details>
+              <summary>Agentes de voz</summary>
+              <p>
+                Cuando una llamada requiere atención personal, el agente reúne el contexto y la dirige a la
+                extensión adecuada. Diseñé ese flujo en español e inglés, con un resumen escrito para el
+                equipo.
+              </p>
+            </details>
+            <details>
+              <summary>Sistemas conectados</summary>
+              <p>
+                Conecto los asistentes con los registros de la empresa mediante el protocolo MCP. Cada
+                herramienta comprueba los permisos del usuario antes de consultar o cambiar datos.
+              </p>
+            </details>
+            <details>
+              <summary>Software logístico</summary>
+              <p>
+                Reconstruí el proceso de carga para que almacén y administración pudieran seguir el mismo
+                envío desde la reserva hasta la factura.
+              </p>
+            </details>
+            <details>
+              <summary>Gestión documental</summary>
+              <p>
+                Reemplacé hojas de cálculo dispersas por un sistema que controla vencimientos y completa
+                formularios con los datos que ya mantiene el equipo.
+              </p>
+            </details>
+            <p>
+              Desarrollo proyectos de IA a medida en
+              <a class="link" href="https://novaiflow.com/es/"
+                >NovAIFlow <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </p>
           </div>
         </section>
       </div>
@@ -235,48 +372,6 @@
           </a>
         </div>
       </section>
-      <div id="proof">
-        <section class="wrap block columns" id="capabilities" aria-labelledby="cap-title">
-          <h2 id="cap-title">Sistemas que he creado</h2>
-          <div class="cases">
-            <details>
-              <summary>Agentes de voz</summary>
-              <p>
-                Cuando una llamada requiere atención personal, el agente reúne el contexto y la dirige a la
-                extensión adecuada. Diseñé ese flujo en español e inglés, con un resumen escrito para el
-                equipo.
-              </p>
-            </details>
-            <details>
-              <summary>Sistemas conectados</summary>
-              <p>
-                Conecto los asistentes con los registros de la empresa mediante el protocolo MCP. Cada
-                herramienta comprueba los permisos del usuario antes de consultar o cambiar datos.
-              </p>
-            </details>
-            <details>
-              <summary>Software logístico</summary>
-              <p>
-                Reconstruí el proceso de carga para que almacén y administración pudieran seguir el mismo
-                envío desde la reserva hasta la factura.
-              </p>
-            </details>
-            <details>
-              <summary>Gestión documental</summary>
-              <p>
-                Reemplacé hojas de cálculo dispersas por un sistema que controla vencimientos y completa
-                formularios con los datos que ya mantiene el equipo.
-              </p>
-            </details>
-            <p>
-              Desarrollo proyectos de IA a medida en
-              <a class="link" href="https://novaiflow.com/es/"
-                >NovAIFlow <svg class="icon" aria-hidden="true"><use href="#out" /></svg
-              ></a>
-            </p>
-          </div>
-        </section>
-      </div>
       <section id="it-services" aria-labelledby="it-title" data-scene="network">
         <div class="wrap block split">
           <div>
@@ -344,27 +439,23 @@
       </section>
       <section class="wrap block columns" id="about" aria-labelledby="about-title">
         <div>
-          <h2 id="about-title">Mi camino a la IA</h2>
+          <h2 id="about-title">De la operación a la ingeniería</h2>
           <p>
-            Empecé reparando equipos y redes de oficina. Trabajar con quienes dependían de ellos me enseñó
-            dónde un buen programa podía evitarles hacer la misma tarea dos veces. Hoy desarrollo y mantengo
-            esos sistemas en español e inglés.
+            Empecé reparando equipos y administrando redes. Al coordinar servicios de TI y logística, aprendí a seguir una solicitud desde la primera llamada hasta el cierre. Hoy soy ingeniero de IA en Xerographic USA y dirijo NovAIFlow. Trabajo en español e inglés, desde el diseño de los procesos y las bases de datos hasta las pruebas, el despliegue y el soporte.
           </p>
         </div>
         <ol class="timeline">
           <li><time datetime="2019">2019</time>Soporte técnico</li>
           <li><time datetime="2020">2020</time>Redes e infraestructura</li>
           <li><time datetime="2021">2021</time>Desarrollo full stack</li>
+          <li><time datetime="2023">2023</time>Coordinación de TI y logística</li>
           <li><time datetime="2026">2026</time>IA aplicada</li>
         </ol>
       </section>
       <section class="wrap block columns contact" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Hablemos</h2>
         <div>
-          <p>
-            Si buscas un ingeniero, quieres comentar un proyecto o necesitas soporte TI, cuéntame qué
-            necesitas y cómo contactarte.
-          </p>
+          <p>¿Qué proceso quieres mejorar? Cuéntame cómo trabaja tu equipo y dónde se detiene el trabajo. También puedes escribirme sobre oportunidades de ingeniería o soporte TI.</p>
           <a class="link email" href="mailto:admin@lmonsalveservices.com"
             >admin@lmonsalveservices.com <svg class="icon" aria-hidden="true"><use href="#out" /></svg
           ></a>

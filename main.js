@@ -58,7 +58,7 @@ document.addEventListener('keydown', (event) => {
 const language = document.querySelector('.lang-toggle');
 const languagePath = language.getAttribute('href');
 const anchors = [
-  '#main', '#top', '#work', '#examples', '#capabilities', '#proof', '#about', '#it-services', '#contact',
+  '#main', '#top', '#work', '#examples', '#capabilities', '#proof', '#manufacturing', '#migration', '#freight', '#documents', '#voice', '#about', '#it-services', '#contact',
 ];
 function preserveSection() {
   const hash = anchors.includes(location.hash) ? location.hash : '';
