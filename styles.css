@@ -334,7 +334,7 @@ p {
 }
 .studies {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px clamp(24px, 3vw, 48px);
 }
 .study {
@@ -539,6 +539,9 @@ footer span {
   }
 }
 @media (max-width: 720px) {
+  .studies {
+    grid-template-columns: 1fr;
+  }
   :root {
     --edge: 6vw;
     scroll-padding-top: 80px;
