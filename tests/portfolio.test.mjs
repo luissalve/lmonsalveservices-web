@@ -64,10 +64,21 @@ for (const [lang, route] of Object.entries(locales)) {
     assert.ok(section, 'Missing the motion examples');
     const nodes = tags(section);
     const links = nodes.filter((node) => node.tag === 'a').map((node) => node.href);
-    assert.deepEqual(links.sort(), [gallery, gallery + 'halden-peaks/', gallery + 'pelagic/']);
+    const studies = [
+      ['halden-peaks', 'Halden Peaks'],
+      ['pelagic', 'Pelagic'],
+      ['synthora', 'Synthora'],
+      ['energy-fibres', 'Ambrel Grid'],
+    ];
+    assert.deepEqual(links, [gallery, ...studies.map(([slug]) => gallery + slug + '/')]);
     const previews = nodes.filter((node) => node.tag === 'img');
-    assert.equal(previews.length, 2);
-    assert.notEqual(previews[0].src, previews[1].src);
+    assert.equal(previews.length, studies.length);
+    assert.equal(new Set(previews.map((image) => image.src)).size, studies.length);
+    for (const [slug, title] of studies) {
+      const card = section.split('href="' + gallery + slug + '/"')[1].split('</a>')[0];
+      assert.equal(tags(card).filter((node) => node.tag === 'img').length, 1, title);
+      assert.ok(card.includes('<h3>' + title + ' '), title);
+    }
     for (const image of previews) {
       assert.ok(image.src.startsWith('data:image/webp;base64,'), 'Expected a self-contained preview');
       const data = Buffer.from(image.src.split(',')[1], 'base64');
