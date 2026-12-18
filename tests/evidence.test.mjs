@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const cases = ['manufacturing', 'migration', 'freight', 'documents', 'voice'];
+const caseRoot = 'https://github.com/luissalve/luissalve/blob/main/cases/';
 const signals = {
   en: ['73%', '94%', '90%', '99%', 'hundreds', '5.6', 'thousand'],
   es: ['73 %', '94 %', '90 %', '99 %', 'cientos', '5,6', 'mil'],
@@ -32,7 +33,28 @@ for (const lang of ['en', 'es']) {
     }
     assert.match(studies[1], /human review|revisión humana/i);
     assert.match(studies[3], /three (?:new )?checks|tres (?:pruebas|lecturas)/i);
-    assert.doesNotMatch(proof, /\b(?:https?:|mailto:|data:|file:|[A-Z]:[\\/]|[a-f\d]{12,})/i);
+    const withoutPublicLinks = cases.reduce(
+      (content, slug) => content.replace('href="' + caseRoot + slug + '.md"', ''),
+      proof,
+    );
+    assert.doesNotMatch(withoutPublicLinks, /\b(?:https?:|mailto:|data:|file:|[A-Z]:[\\/]|[a-f\d]{12,})/i);
+  });
+
+  test(lang + ': each study has its own local cover and matching public article', () => {
+    assert.equal((proof.match(/<img\b/g) || []).length, cases.length);
+    for (const slug of cases) {
+      const article = proof.split('<article id="' + slug + '">')[1].split('</article>')[0];
+      const cover = article.match(/<a\s[^>]*>[\s\S]*?<\/a>/)?.[0] || '';
+      assert.ok(cover.includes('href="' + caseRoot + slug + '.md"'), slug);
+      const src = '/assets/cases/' + slug + '.webp';
+      assert.ok(cover.includes('src="' + src + '"'), slug);
+      assert.match(cover, /width="860" height="450"/);
+      assert.match(cover, /loading="lazy"/);
+      assert.match(cover, /alt="[^"]+"/);
+      assert.match(cover, lang === 'es' ? /GitHub \(EN\)/ : /GitHub/);
+      const file = readFileSync(new URL('..' + src, import.meta.url));
+      assert.equal(file.toString('ascii', 8, 12), 'WEBP');
+    }
   });
 
   test(lang + ': illustrative work order runs locally without scripts or submitted data', () => {

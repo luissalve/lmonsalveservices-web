@@ -25,6 +25,10 @@ GitHub Pages publishes the root of `main`. Keep the existing `CNAME` and `.nojek
 
 ## Case study scope
 
+Each article in `#proof` uses a local WebP cover from `assets/cases/` and links to the matching
+English article under `luissalve/luissalve/cases/` on GitHub. Keep the five section IDs, artwork
+and article filenames aligned in both languages. Preserve the full image and the Spanish language cue.
+
 Each measurement belongs to one comparison, audit or controlled check. Keep the population, event and
 review step explicit when updating both locales. Matching a customer record to a company is separate
 from applying payments to invoices. Keep examples fictional and source material private, including in

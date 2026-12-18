@@ -280,8 +280,34 @@ p {
   align-items: center;
 }
 .field-notes h3 {
-  max-width: 21ch;
+  max-width: 31ch;
+  margin-bottom: 14px;
   text-wrap: balance;
+}
+.case-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-self: start;
+  gap: 12px 16px;
+  font-size: 0.94rem;
+  color: var(--quiet);
+}
+.case-cover img {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-cover span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--accent);
+  font-weight: 720;
+}
+.case-cover:is(:hover, :focus-visible) span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
 }
 .field-notes strong {
   color: var(--ink);
@@ -796,10 +822,12 @@ footer span {
     transition: color 0.18s ease;
   }
   .link .icon,
+  .case-cover .icon,
   .study .icon {
     transition: transform 0.24s ease-out;
   }
   .link:hover .icon,
+  .case-cover:is(:hover, :focus-visible) .icon,
   .study:is(:hover, :focus-visible) .icon {
     transform: translate(2px, -2px);
   }
