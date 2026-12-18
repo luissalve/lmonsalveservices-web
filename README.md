@@ -25,11 +25,21 @@ GitHub Pages publishes the root of `main`. Keep the existing `CNAME` and `.nojek
 
 ## Case study scope
 
-Each article in `#proof` links to the matching English article under `luissalve/luissalve/cases/`
-on GitHub. The pages embed the original WebP files from `assets/cases/` as data URLs, just like
+Each article in `#proof` has its own static page at `/cases/<slug>/` or `/es/casos/<slug>/`.
+The site also bundles these articles into the locale entry points. Share `/?case=<slug>` or
+`/es/?caso=<slug>` to open a full article and its demo without requesting a new directory
+from the CDN. With JavaScript disabled, the original links request the static pages, which
+can encounter a browser challenge. Keep the site protection settings unchanged.
+The pages embed the original WebP files from `assets/cases/` as data URLs, just like
 the motion previews. This keeps the covers visible when independent image requests encounter a
 browser challenge. When replacing a cover, update its source and both embedded copies. The evidence
-tests compare the bytes for each case. Preserve the five section IDs and the Spanish language cue.
+tests compare the bytes for each case. Preserve the five section IDs and both language versions.
+
+Run `node scripts/build-cases.mjs` then `node scripts/bundle-reader.mjs` to regenerate the ten
+case pages and both locale entry points. Run `node --test tests/*.test.mjs`
+to check the articles, local links and simulations. Edit the source files in `scripts/` first.
+The demos use fictional data in the browser and make no external requests. The article, evidence,
+language selector and next case are available without JavaScript.
 
 Each measurement belongs to one comparison, audit or controlled check. Keep the population, event and
 review step explicit when updating both locales. Matching a customer record to a company is separate
