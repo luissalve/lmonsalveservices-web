@@ -4,6 +4,11 @@ import test from 'node:test';
 
 const cases = ['manufacturing', 'migration', 'freight', 'documents', 'voice'];
 const caseRoot = 'https://github.com/luissalve/luissalve/blob/main/cases/';
+function embeddedCover(slug) {
+  const file = readFileSync(new URL('../assets/cases/' + slug + '.webp', import.meta.url));
+  assert.equal(file.toString('ascii', 8, 12), 'WEBP');
+  return 'src="data:image/webp;base64,' + file.toString('base64') + '"';
+}
 const signals = {
   en: ['73%', '94%', '90%', '99%', 'hundreds', '5.6', 'thousand'],
   es: ['73 %', '94 %', '90 %', '99 %', 'cientos', '5,6', 'mil'],
@@ -33,27 +38,26 @@ for (const lang of ['en', 'es']) {
     }
     assert.match(studies[1], /human review|revisión humana/i);
     assert.match(studies[3], /three (?:new )?checks|tres (?:pruebas|lecturas)/i);
-    const withoutPublicLinks = cases.reduce(
-      (content, slug) => content.replace('href="' + caseRoot + slug + '.md"', ''),
+    const withoutPublishedAssets = cases.reduce(
+      (content, slug) => content
+        .replace('href="' + caseRoot + slug + '.md"', '')
+        .replace(embeddedCover(slug), ''),
       proof,
     );
-    assert.doesNotMatch(withoutPublicLinks, /\b(?:https?:|mailto:|data:|file:|[A-Z]:[\\/]|[a-f\d]{12,})/i);
+    assert.doesNotMatch(withoutPublishedAssets, /\b(?:https?:|mailto:|data:|file:|[A-Z]:[\\/]|[a-f\d]{12,})/i);
   });
 
-  test(lang + ': each study has its own local cover and matching public article', () => {
+  test(lang + ': each study embeds its exact local WebP and links to the matching article', () => {
     assert.equal((proof.match(/<img\b/g) || []).length, cases.length);
     for (const slug of cases) {
       const article = proof.split('<article id="' + slug + '">')[1].split('</article>')[0];
       const cover = article.match(/<a\s[^>]*>[\s\S]*?<\/a>/)?.[0] || '';
       assert.ok(cover.includes('href="' + caseRoot + slug + '.md"'), slug);
-      const src = '/assets/cases/' + slug + '.webp';
-      assert.ok(cover.includes('src="' + src + '"'), slug);
+      assert.ok(cover.includes(embeddedCover(slug)), slug + ' must include the complete local WebP');
       assert.match(cover, /width="860" height="450"/);
       assert.match(cover, /loading="lazy"/);
       assert.match(cover, /alt="[^"]+"/);
       assert.match(cover, lang === 'es' ? /GitHub \(EN\)/ : /GitHub/);
-      const file = readFileSync(new URL('..' + src, import.meta.url));
-      assert.equal(file.toString('ascii', 8, 12), 'WEBP');
     }
   });
 

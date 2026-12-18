@@ -25,9 +25,11 @@ GitHub Pages publishes the root of `main`. Keep the existing `CNAME` and `.nojek
 
 ## Case study scope
 
-Each article in `#proof` uses a local WebP cover from `assets/cases/` and links to the matching
-English article under `luissalve/luissalve/cases/` on GitHub. Keep the five section IDs, artwork
-and article filenames aligned in both languages. Preserve the full image and the Spanish language cue.
+Each article in `#proof` links to the matching English article under `luissalve/luissalve/cases/`
+on GitHub. The pages embed the original WebP files from `assets/cases/` as data URLs, just like
+the motion previews. This keeps the covers visible when independent image requests encounter a
+browser challenge. When replacing a cover, update its source and both embedded copies. The evidence
+tests compare the bytes for each case. Preserve the five section IDs and the Spanish language cue.
 
 Each measurement belongs to one comparison, audit or controlled check. Keep the population, event and
 review step explicit when updating both locales. Matching a customer record to a company is separate
