@@ -10,7 +10,8 @@ const projects = ['voice-rag-agent', 'multi-agent-mcp', 'ai-engineering-cookbook
 
 // Inspect actual opening tags regardless of attribute order or quoted whitespace.
 function tags(html) {
-  const source = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  // Template content is inert until the article replaces the home document.
+  const source = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
   return Array.from(source.matchAll(/<([a-z][\w-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi), (match) => {
     const attrs = [...match[2].matchAll(/\s+([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)];
     return {

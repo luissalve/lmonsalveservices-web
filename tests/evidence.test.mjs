@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const cases = ['manufacturing', 'migration', 'freight', 'documents', 'voice'];
-const caseRoot = 'https://github.com/luissalve/luissalve/blob/main/cases/';
+const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 function embeddedCover(slug) {
   const file = readFileSync(new URL('../assets/cases/' + slug + '.webp', import.meta.url));
   assert.equal(file.toString('ascii', 8, 12), 'WEBP');
@@ -14,6 +14,7 @@ const signals = {
   es: ['73 %', '94 %', '90 %', '99 %', 'cientos', '5,6', 'mil'],
 };
 for (const lang of ['en', 'es']) {
+  const caseRoot = lang === 'es' ? '/es/casos/' : '/cases/';
   const file = lang === 'en' ? '../index.html' : '../es/index.html';
   const html = readFileSync(new URL(file, import.meta.url), 'utf8');
   const proof = html.match(/<section [^>]*id="proof"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
@@ -39,25 +40,26 @@ for (const lang of ['en', 'es']) {
     assert.match(studies[1], /human review|revisión humana/i);
     assert.match(studies[3], /three (?:new )?checks|tres (?:pruebas|lecturas)/i);
     const withoutPublishedAssets = cases.reduce(
-      (content, slug) => content
-        .replace('href="' + caseRoot + slug + '.md"', '')
-        .replace(embeddedCover(slug), ''),
+      (content, slug) => content.replace(embeddedCover(slug), ''),
       proof,
     );
     assert.doesNotMatch(withoutPublishedAssets, /\b(?:https?:|mailto:|data:|file:|[A-Z]:[\\/]|[a-f\d]{12,})/i);
   });
 
-  test(lang + ': each study embeds its exact local WebP and links to the matching article', () => {
+  test(lang + ': each study embeds its exact WebP and opens its local demo in the same tab', () => {
     assert.equal((proof.match(/<img\b/g) || []).length, cases.length);
     for (const slug of cases) {
       const article = proof.split('<article id="' + slug + '">')[1].split('</article>')[0];
       const cover = article.match(/<a\s[^>]*>[\s\S]*?<\/a>/)?.[0] || '';
-      assert.ok(cover.includes('href="' + caseRoot + slug + '.md"'), slug);
+      const route = caseRoot + slug + '/';
+      assert.ok(cover.includes('href="' + route + '"'), slug);
+      assert.ok(!cover.includes('target='), slug);
+      assert.ok(sitemap.includes('<loc>https://lmonsalveservices.com' + route + '</loc>'), slug);
       assert.ok(cover.includes(embeddedCover(slug)), slug + ' must include the complete local WebP');
       assert.match(cover, /width="860" height="450"/);
       assert.match(cover, /loading="lazy"/);
       assert.match(cover, /alt="[^"]+"/);
-      assert.match(cover, lang === 'es' ? /GitHub \(EN\)/ : /GitHub/);
+      assert.ok(cover.includes(lang === 'es' ? 'Probar demo' : 'Try demo'), slug);
     }
   });
 
