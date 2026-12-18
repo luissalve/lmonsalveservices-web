@@ -265,6 +265,128 @@ p {
 [data-theme='light'] .hero :is(canvas, img) {
   filter: brightness(0.59) saturate(1.4);
 }
+.field-notes {
+  padding-bottom: clamp(40px, 6vw, 86px);
+}
+.field-notes header,
+.field-notes article {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 6%;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(30px, 3.7vw, 64px);
+}
+.field-notes header {
+  align-items: center;
+}
+.field-notes h3 {
+  max-width: 21ch;
+  text-wrap: balance;
+}
+.field-notes strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+.field-notes summary {
+  justify-content: flex-start;
+  color: var(--accent);
+  min-height: 48px;
+  font-size: 1rem;
+  letter-spacing: normal;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.field-notes summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field-notes summary::after {
+  width: 8px;
+  height: 8px;
+}
+.field-notes details p {
+  padding: 4px 0 0;
+}
+.sample {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-inline-size: 0;
+  margin: 26px 0 0;
+  border: 0;
+  padding: 8px 0 0;
+  gap: 12px;
+  align-items: center;
+  accent-color: var(--accent);
+}
+.sample legend {
+  font-weight: 700;
+  max-width: 100%;
+  padding: 0;
+}
+.specs label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 9px;
+  padding-block: 6px;
+  min-height: 46px;
+  cursor: pointer;
+}
+.specs input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.specs bdi {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.specs label:has(:checked) {
+  color: var(--accent);
+}
+.drawing,
+.no-drawing {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.drawing svg {
+  display: block;
+  width: 154px;
+  max-width: 100%;
+  margin-inline: auto;
+  color: var(--accent);
+}
+.sample [role="status"] {
+  min-height: 14.5rem;
+  display: grid;
+  align-items: center;
+}
+.normalized,
+.sample:has([value="readable"]:checked) .original,
+.no-drawing,
+.sample:has([value="missing"]:checked) .drawing {
+  display: none;
+}
+.sample:has([value="readable"]:checked) .normalized,
+.sample:has([value="missing"]:checked) .no-drawing {
+  display: block;
+}
+@media (max-width: 900px) {
+  .field-notes header,
+  .field-notes article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .field-notes h3 {
+    max-width: 32ch;
+  }
+}
+@media (max-width: 540px) {
+  .sample {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .work {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);

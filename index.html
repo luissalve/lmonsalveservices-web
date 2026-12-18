@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Luis Monsalve · Applied AI Engineer in Miami</title>
+    <title>Luis Monsalve · Applied AI and enterprise software in Miami</title>
     <meta
       name="description"
-      content="Explore Luis Monsalve’s voice AI, multi-agent and MCP projects, and his IT services for Miami businesses. Available in English and Spanish."
+      content="I design and operate enterprise AI systems. Explore five measured case studies across manufacturing, freight, finance, document processing and voice."
     />
     <meta name="theme-color" content="#0c0d10" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Luis Monsalve · Applied AI Engineer in Miami" />
+    <meta property="og:title" content="Luis Monsalve · Applied AI and enterprise software in Miami" />
     <meta property="og:site_name" content="L Monsalve Services" />
     <meta
       property="og:description"
-      content="Explore Luis Monsalve’s voice AI, multi-agent and MCP projects, and his IT services for Miami businesses. Available in English and Spanish."
+      content="I design and operate enterprise AI systems. Explore five measured case studies across manufacturing, freight, finance, document processing and voice."
     />
     <meta property="og:url" content="https://lmonsalveservices.com/" />
     <meta property="og:image" content="https://lmonsalveservices.com/assets/portfolio.png" />
@@ -76,8 +76,8 @@
           ><span aria-hidden="true">LM</span><b>L Monsalve Services</b></a
         >
         <nav id="menu" aria-label="Main navigation">
+          <a href="#proof">Case studies</a>
           <a href="#work">Projects</a>
-          <a href="#capabilities">Experience</a>
           <a href="#it-services">IT services</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
@@ -99,12 +99,12 @@
           <div class="intro">
             <h1 id="hero-title">Luis<br />Monsalve<span>.</span></h1>
             <p>
-              I’m an applied AI engineer in Miami. I build voice agents and connect them to the software
-              people use at work.
+              I’m an applied AI engineer in Miami. I work with operations teams to design, build and run
+              enterprise AI systems in production for manufacturing, logistics and finance.
             </p>
             <div class="actions">
-              <a class="link" href="#work"
-                >Explore my projects <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a
+              <a class="link" href="#proof"
+                >Read the cases <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a
               ><a href="https://www.linkedin.com/in/luissalve/" rel="noopener"
                 >LinkedIn <svg class="icon" aria-hidden="true"><use href="#out" /></svg
               ></a>
@@ -119,6 +119,101 @@
               </button>
             </figcaption>
           </figure>
+        </section>
+        <section class="field-notes" id="proof" aria-labelledby="proof-title">
+          <header>
+            <h2 id="proof-title">Case studies</h2>
+            <p>Five engineering decisions and how I checked the results. I grouped the figures and rounded percentages to protect client confidentiality.</p>
+          </header>
+          <article id="manufacturing">
+            <div>
+              <h3>A drawing for each work order line</h3>
+              <p class="stack">Shop floor</p>
+            </div>
+            <div>
+              <p>Two ways of writing the same dimensions produced different results on the shop floor. After I taught the software to read five common variations, drawing coverage rose from <strong>73% to 94%</strong> on the same set of over a thousand production descriptions.</p>
+              <details open>
+                <summary>How the drawing works</summary>
+                <p>The instructions often lived on individual lines while the screen showed the order header. I moved the lines into view, kept the original wording beside each sketch and changed only how the reader interprets measurements. Coverage tells us how often a drawing appeared. A person still checks the dimensions.</p>
+                <fieldset class="sample">
+                  <legend>Fictional order · Choose a description</legend>
+                  <div class="specs">
+                    <label><input type="radio" name="notation" value="legacy" checked />Slash <bdi>3/0 7/0</bdi></label>
+                    <label><input type="radio" name="notation" value="readable" />Apostrophe <bdi>3'0 7'0</bdi></label>
+                    <label><input type="radio" name="notation" value="missing" />No dimensions</label>
+                  </div>
+                  <div role="status">
+                    <div class="drawing">
+                      <svg viewBox="0 0 172 160" aria-hidden="true">
+                        <g fill="none" stroke="currentColor">
+                          <path d="M44 141V20h53v121M49 141V25h43v116M36 141h69" stroke-width="2"/>
+                          <path d="M49 25 92 83 49 141" stroke-dasharray="3 4"/>
+                          <path d="M44 15V5m53 10V5M44 10h53m7 10h16m-16 121h16m-8 0V20"/>
+                          <path d="m41 13 6-6m47 6 6-6m9 16 6-6m-6 127 6-6"/>
+                        </g>
+                        <g fill="currentColor" font-size="12"><text x="63" y="13" stroke="var(--paper)" stroke-width="5" paint-order="stroke">3′</text><text x="119" y="85">7′</text></g>
+                      </svg>
+                      <span class="original">The original reader accepts slashes. The frame is 3 feet wide and 7 feet tall.</span>
+                      <span class="normalized">The updated reader accepts apostrophes too. The same 3 by 7 foot frame now gets a sketch.</span>
+                    </div>
+                    <div class="no-drawing">Text only. Without dimensions, the reader keeps the instructions and leaves the sketch blank.</div>
+                  </div>
+                </fieldset>
+              </details>
+            </div>
+          </article>
+          <article id="migration">
+            <div>
+              <h3>Which company owns this history?</h3>
+              <p class="stack">Financial systems</p>
+            </div>
+            <div>
+              <p>A migration involved tens of thousands of invoices and payments. Name matching and similarity search linked about <strong>90% of historical customer records</strong> to companies on the first pass. After human review, coverage exceeded <strong>99%</strong>.</p>
+              <details>
+                <summary>What counted as a match</summary>
+                <p>I ran exact names and aliases first, then compared the remaining names by similarity. We reviewed exceptions, added aliases and created missing company records. I counted linked customer records against the same starting list both times. Reconciling payments with invoices was a separate step.</p>
+              </details>
+            </div>
+          </article>
+          <article id="freight">
+            <div>
+              <h3>Checking a shipment after the import</h3>
+              <p class="stack">Freight operations</p>
+            </div>
+            <div>
+              <p>A shipment can arrive in a new system with the right reference but the wrong consignee. I checked <strong>hundreds of shipment files</strong> after one production import. Every file matched the source on the fields and relationships we checked.</p>
+              <details>
+                <summary>What I verified</summary>
+                <p>I read the data back and compared shipment fields, references and the parties in each role with the source. Linking those parties to the sales directory required a separate check. I left uncertain matches open for review.</p>
+              </details>
+            </div>
+          </article>
+          <article id="documents">
+            <div>
+              <h3>Reading a photo without losing a line</h3>
+              <p class="stack">Document AI</p>
+            </div>
+            <div>
+              <p>The fastest setup left out legible text. I compared five configurations in <strong>27 test scans</strong> of the same three photos and chose one that retained the details the operator needed.</p>
+              <details>
+                <summary>How I measured response time</summary>
+                <p>Across three new checks in production, the median time from selecting a photo to enabling confirmation was <strong>5.6 seconds</strong>. That includes upload, extraction and the form update. It excludes taking the photo, signing in and checking the result. This small sample describes those checks only.</p>
+              </details>
+            </div>
+          </article>
+          <article id="voice">
+            <div>
+              <h3>Did the transfer actually happen?</h3>
+              <p class="stack">Voice agents</p>
+            </div>
+            <div>
+              <p>A voice agent can announce a transfer before the phone system acts. In a review of <strong>over a thousand transcribed calls</strong>, about one in a hundred contained an interrupted action.</p>
+              <details>
+                <summary>How I separated speech from action</summary>
+                <p>I checked the tool results alongside the conversation. The review covered several actions, including transfers. I protected the handoff from interruptions and added a regression test for that setting. The count measures calls with an interrupted action across all tools. It does not measure the success rate of transfers.</p>
+              </details>
+            </div>
+          </article>
         </section>
         <section class="work" id="work" aria-labelledby="work-title">
           <h2 id="work-title" class="visually-hidden">Public projects</h2>
@@ -173,6 +268,47 @@
                 >View on GitHub <svg class="icon" aria-hidden="true"><use href="#out" /></svg
               ></a>
             </article>
+          </div>
+        </section>
+      </div>
+      <div>
+        <section class="wrap block columns" id="capabilities" aria-labelledby="cap-title">
+          <h2 id="cap-title">Systems I’ve built</h2>
+          <div class="cases">
+            <details>
+              <summary>Voice agents</summary>
+              <p>
+                A caller needs a person, not another menu. I built bilingual phone agents that collect
+                context, route calls to the right extension and leave a written summary.
+              </p>
+            </details>
+            <details>
+              <summary>Connected business tools</summary>
+              <p>
+                I connect assistants to business records through the Model Context Protocol. Every tool checks
+                the user’s permissions before it reads or changes data.
+              </p>
+            </details>
+            <details>
+              <summary>Logistics software</summary>
+              <p>
+                I rebuilt a freight workflow so the warehouse and billing teams could follow the same shipment
+                from its initial booking to the final invoice.
+              </p>
+            </details>
+            <details>
+              <summary>Document workflows</summary>
+              <p>
+                I replaced scattered compliance spreadsheets with a shared system that tracks deadlines and
+                fills out forms using records the team already maintains.
+              </p>
+            </details>
+            <p>
+              I take on custom AI projects through
+              <a class="link" href="https://novaiflow.com/"
+                >NovAIFlow <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </p>
           </div>
         </section>
       </div>
@@ -234,47 +370,6 @@
           </a>
         </div>
       </section>
-      <div id="proof">
-        <section class="wrap block columns" id="capabilities" aria-labelledby="cap-title">
-          <h2 id="cap-title">Systems I’ve built</h2>
-          <div class="cases">
-            <details>
-              <summary>Voice agents</summary>
-              <p>
-                A caller needs a person, not another menu. I built bilingual phone agents that collect
-                context, route calls to the right extension and leave a written summary.
-              </p>
-            </details>
-            <details>
-              <summary>Connected business tools</summary>
-              <p>
-                I connect assistants to business records through the Model Context Protocol. Every tool checks
-                the user’s permissions before it reads or changes data.
-              </p>
-            </details>
-            <details>
-              <summary>Logistics software</summary>
-              <p>
-                I rebuilt a freight workflow so the warehouse and billing teams could follow the same shipment
-                from its initial booking to the final invoice.
-              </p>
-            </details>
-            <details>
-              <summary>Document workflows</summary>
-              <p>
-                I replaced scattered compliance spreadsheets with a shared system that tracks deadlines and
-                fills out forms using records the team already maintains.
-              </p>
-            </details>
-            <p>
-              I take on custom AI projects through
-              <a class="link" href="https://novaiflow.com/"
-                >NovAIFlow <svg class="icon" aria-hidden="true"><use href="#out" /></svg
-              ></a>
-            </p>
-          </div>
-        </section>
-      </div>
       <section id="it-services" aria-labelledby="it-title" data-scene="network">
         <div class="wrap block split">
           <div>
@@ -341,24 +436,23 @@
       </section>
       <section class="wrap block columns" id="about" aria-labelledby="about-title">
         <div>
-          <h2 id="about-title">My path to AI</h2>
+          <h2 id="about-title">From operations to engineering</h2>
           <p>
-            I started out fixing computers and office networks. Working directly with the people who relied on
-            them taught me where software could save them a second round of work. Today I build and operate
-            those systems in English and Spanish.
+            I started out fixing computers and managing networks. Coordinating IT services and logistics taught me to follow a service request from the first call through resolution. Today I’m an AI Engineer at Xerographic USA and I lead NovAIFlow. I work in English and Spanish, from mapping workflows and designing databases to testing, deployment and support.
           </p>
         </div>
         <ol class="timeline">
           <li><time datetime="2019">2019</time>Technical support</li>
           <li><time datetime="2020">2020</time>Networks &amp; infrastructure</li>
           <li><time datetime="2021">2021</time>Full-stack engineering</li>
+          <li><time datetime="2023">2023</time>IT services and logistics coordination</li>
           <li><time datetime="2026">2026</time>Applied AI</li>
         </ol>
       </section>
       <section class="wrap block columns contact" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>
         <div>
-          <p>For an engineering role, a project or IT support, tell me what you need and how to reach you.</p>
+          <p>Which part of your workflow slows your team down? Tell me how it works today. You can also reach me about engineering roles or IT support.</p>
           <a class="link email" href="mailto:admin@lmonsalveservices.com"
             >admin@lmonsalveservices.com <svg class="icon" aria-hidden="true"><use href="#out" /></svg
           ></a>
